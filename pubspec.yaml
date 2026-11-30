@@ -15,12 +15,16 @@ topics:
   - dropdown
 
 screenshots:
+  - description: Demo of searching, picking with a limit and switching to dark mode.
+    path: doc/screenshots/demo.webp
   - description: The field with selected values shown as chips.
     path: doc/screenshots/field.png
   - description: The searchable bottom sheet.
     path: doc/screenshots/sheet.png
   - description: A sheet with maxSelections reached; other items are disabled.
     path: doc/screenshots/max_selections.png
+  - description: The sheet in dark mode, themed with PickSheetTheme.
+    path: doc/screenshots/dark.png
 
 environment:
   sdk: ^3.8.0

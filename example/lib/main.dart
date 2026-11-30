@@ -7,24 +7,54 @@ void main() => runApp(const ExampleApp());
 const _violet = Color(0xFF6D28D9);
 const _pink = Color(0xFFDB2777);
 const _orange = Color(0xFFF97316);
+const _lilac = Color(0xFFC4B5FD);
 
 /// A trip planner that shows three pick sheet fields inside a form.
-class ExampleApp extends StatelessWidget {
+class ExampleApp extends StatefulWidget {
   /// Creates the example app.
   const ExampleApp({super.key});
+
+  @override
+  State<ExampleApp> createState() => _ExampleAppState();
+}
+
+class _ExampleAppState extends State<ExampleApp> {
+  ThemeMode _mode = ThemeMode.light;
+
+  // The field and sheet take their colors from the app theme. A
+  // PickSheetTheme extension overrides just the ones you want.
+  static ThemeData _theme(Brightness brightness) {
+    final dark = brightness == Brightness.dark;
+    return ThemeData(
+      brightness: brightness,
+      colorSchemeSeed: _violet,
+      scaffoldBackgroundColor: dark
+          ? const Color(0xFF130C22)
+          : const Color(0xFFF7F4FF),
+      extensions: [
+        PickSheetTheme(
+          accentColor: dark ? _lilac : _violet,
+          onAccentColor: dark ? const Color(0xFF2E1065) : Colors.white,
+          dragHandleColor: _pink,
+        ),
+      ],
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorSchemeSeed: _violet,
-        scaffoldBackgroundColor: const Color(0xFFF7F4FF),
-        extensions: const [
-          PickSheetTheme(accentColor: _violet, dragHandleColor: _pink),
-        ],
+      theme: _theme(Brightness.light),
+      darkTheme: _theme(Brightness.dark),
+      themeMode: _mode,
+      home: ExamplePage(
+        onToggleTheme: () => setState(
+          () => _mode = _mode == ThemeMode.light
+              ? ThemeMode.dark
+              : ThemeMode.light,
+        ),
       ),
-      home: const ExamplePage(),
     );
   }
 }
@@ -32,7 +62,10 @@ class ExampleApp extends StatelessWidget {
 /// A form for planning a trip around Egypt.
 class ExamplePage extends StatefulWidget {
   /// Creates the page.
-  const ExamplePage({super.key});
+  const ExamplePage({super.key, this.onToggleTheme});
+
+  /// Switches between the light and dark theme.
+  final VoidCallback? onToggleTheme;
 
   @override
   State<ExamplePage> createState() => _ExamplePageState();
@@ -149,9 +182,11 @@ class _ExamplePageState extends State<ExamplePage> {
       SnackBar(
         behavior: SnackBarBehavior.floating,
         backgroundColor: _violet,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         content: Text(
-          'Trip ready: ${_selectedCities.length} cities, '
+          '✨ Trip ready: ${_selectedCities.length} cities, '
           '${_selectedStyle.first.toLowerCase()} style',
+          style: const TextStyle(color: Colors.white),
         ),
       ),
     );
@@ -165,7 +200,7 @@ class _ExamplePageState extends State<ExamplePage> {
         child: ListView(
           padding: EdgeInsets.zero,
           children: [
-            const _Header(),
+            _Header(onToggleTheme: widget.onToggleTheme),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
               child: Column(
@@ -222,7 +257,9 @@ class _ExamplePageState extends State<ExamplePage> {
 }
 
 class _Header extends StatelessWidget {
-  const _Header();
+  const _Header({this.onToggleTheme});
+
+  final VoidCallback? onToggleTheme;
 
   @override
   Widget build(BuildContext context) {
@@ -247,16 +284,25 @@ class _Header extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.2),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Text(
-                '✈︎  Trip planner',
-                style: text.labelLarge!.copyWith(color: Colors.white),
-              ),
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.2),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Text(
+                    '✈︎  Trip planner',
+                    style: text.labelLarge!.copyWith(color: Colors.white),
+                  ),
+                ),
+                const Spacer(),
+                _ThemeToggle(onPressed: onToggleTheme),
+              ],
             ),
             const SizedBox(height: 16),
             Text(
@@ -307,6 +353,7 @@ class _GradientButton extends StatelessWidget {
         label: Text(label),
         style: FilledButton.styleFrom(
           backgroundColor: Colors.transparent,
+          foregroundColor: Colors.white,
           shadowColor: Colors.transparent,
           minimumSize: const Size.fromHeight(56),
           shape: RoundedRectangleBorder(
@@ -327,13 +374,17 @@ class _Summary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
+    final text = theme.textTheme;
+    final accent = PickSheetTheme.of(context).accent;
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: theme.brightness == Brightness.dark
+            ? Colors.white.withValues(alpha: 0.06)
+            : Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: _violet.withValues(alpha: 0.12)),
+        border: Border.all(color: accent.withValues(alpha: 0.2)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -345,16 +396,46 @@ class _Summary extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             cities.isEmpty ? 'No stops yet' : cities.join('  →  '),
-            style: text.bodyLarge!.copyWith(color: _violet),
+            style: text.bodyLarge!.copyWith(color: accent),
           ),
           if (interests.isNotEmpty) ...[
             const SizedBox(height: 12),
             Text(
               'Into ${interests.join(', ').toLowerCase()}',
-              style: text.bodyMedium!.copyWith(color: Colors.black54),
+              style: text.bodyMedium!.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+class _ThemeToggle extends StatelessWidget {
+  const _ThemeToggle({this.onPressed});
+
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return IconButton.filled(
+      tooltip: dark ? 'Light mode' : 'Dark mode',
+      onPressed: onPressed,
+      style: IconButton.styleFrom(
+        backgroundColor: Colors.white.withValues(alpha: 0.2),
+        foregroundColor: Colors.white,
+      ),
+      icon: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 300),
+        transitionBuilder: (child, animation) =>
+            RotationTransition(turns: animation, child: child),
+        child: Icon(
+          dark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+          key: ValueKey(dark),
+        ),
       ),
     );
   }
