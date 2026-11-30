@@ -8,8 +8,9 @@ chips inside an outlined field; tapping the field opens a bottom sheet with
 search, "All / Selected" tabs and "Select all / Clear all".
 
 <p>
-  <img src="https://raw.githubusercontent.com/khaledeltarabily/pick_sheet_form_field/main/doc/screenshots/field.png" width="280" alt="The field with selected chips">
-  <img src="https://raw.githubusercontent.com/khaledeltarabily/pick_sheet_form_field/main/doc/screenshots/sheet.png" width="280" alt="The pick sheet">
+  <img src="https://raw.githubusercontent.com/khaledeltarabily/pick_sheet_form_field/main/doc/screenshots/field.png" width="240" alt="The field with selected chips">
+  <img src="https://raw.githubusercontent.com/khaledeltarabily/pick_sheet_form_field/main/doc/screenshots/sheet.png" width="240" alt="The pick sheet">
+  <img src="https://raw.githubusercontent.com/khaledeltarabily/pick_sheet_form_field/main/doc/screenshots/max_selections.png" width="240" alt="The pick sheet with the selection limit reached">
 </p>
 
 ## Features

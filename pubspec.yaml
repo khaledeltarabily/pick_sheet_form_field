@@ -19,6 +19,8 @@ screenshots:
     path: doc/screenshots/field.png
   - description: The searchable bottom sheet.
     path: doc/screenshots/sheet.png
+  - description: A sheet with maxSelections reached; other items are disabled.
+    path: doc/screenshots/max_selections.png
 
 environment:
   sdk: ^3.8.0
