@@ -100,8 +100,8 @@ void main() {
       await tester.pumpAndSettle();
     });
 
-    await _track('tap Validate (no change)', () async {
-      await tester.tap(find.text('Validate'));
+    await _track('tap Plan my trip (no change)', () async {
+      await tester.tap(find.text('Plan my trip'));
       await tester.pumpAndSettle();
     });
   });

@@ -7,9 +7,15 @@ A multi-select `FormField` for Flutter. The selected values show as removable
 chips inside an outlined field; tapping the field opens a bottom sheet with
 search, "All / Selected" tabs and "Select all / Clear all".
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/khaledeltarabily/pick_sheet_form_field/main/doc/screenshots/demo.webp" width="300" alt="Demo: searching, picking with a limit and switching to dark mode">
+</p>
+
 <p>
-  <img src="https://raw.githubusercontent.com/khaledeltarabily/pick_sheet_form_field/main/doc/screenshots/field.png" width="280" alt="The field with selected chips">
-  <img src="https://raw.githubusercontent.com/khaledeltarabily/pick_sheet_form_field/main/doc/screenshots/sheet.png" width="280" alt="The pick sheet">
+  <img src="https://raw.githubusercontent.com/khaledeltarabily/pick_sheet_form_field/main/doc/screenshots/field.png" width="190" alt="The field with selected chips">
+  <img src="https://raw.githubusercontent.com/khaledeltarabily/pick_sheet_form_field/main/doc/screenshots/sheet.png" width="190" alt="The pick sheet">
+  <img src="https://raw.githubusercontent.com/khaledeltarabily/pick_sheet_form_field/main/doc/screenshots/max_selections.png" width="190" alt="The pick sheet with the selection limit reached">
+  <img src="https://raw.githubusercontent.com/khaledeltarabily/pick_sheet_form_field/main/doc/screenshots/dark.png" width="190" alt="The pick sheet in dark mode">
 </p>
 
 ## Features
